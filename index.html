@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krati's 25th Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--primary:#ff4da6;
+--dark:#0f0f1a;
+--glass:rgba(255,255,255,0.08);
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+scroll-behavior:smooth;
+}
+body{
+background:var(--dark);
+color:white;
+overflow-x:hidden;
+}
+/* Animated Background */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle at 30% 30%,#ff4da633,transparent 40%),
+radial-gradient(circle at 70% 60%,#7a5cff33,transparent 40%);
+animation:moveBg 15s linear infinite;
+z-index:-1;
+}
+@keyframes moveBg{
+0%{transform:translate(0,0)}
+50%{transform:translate(-10%, -10%)}
+100%{transform:translate(0,0)}
+}
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+text-align:center;
+}
+.glass{
+background:var(--glass);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:20px;
+width:100%;
+max-width:500px;
+box-shadow:0 15px 40px rgba(0,0,0,.5);
+transition:.4s;
+}
+.glass:hover{
+transform:rotateY(5deg) rotateX(5deg);
+}
+h1{
+font-size:32px;
+margin-bottom:15px;
+background:linear-gradient(45deg,#ff4da6,#7a5cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff4da6,#7a5cff);
+color:white;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+}
+.btn:hover{
+transform:scale(1.05);
+}
+/* Carousel */
+.carousel{
+position:relative;
+width:90%;
+max-width:400px;
+overflow:hidden;
+border-radius:20px;
+}
+.slides{
+display:flex;
+transition:transform .6s ease;
+}
+.slides img{
+width:100%;
+flex-shrink:0;
+}
+/* Quiz */
+.quiz{
+margin-top:20px;
+}
+.option{
+background:var(--glass);
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+.option:hover{
+background:rgba(255,255,255,0.2);
+}
+/* Secret */
+.secret{
+margin-top:20px;
+display:none;
+}
+/* Confetti Canvas */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<section>
+<div class="glass">
+<h1>Krati's 25th Birthday 💖</h1>
+<p>04-March-2026</p>
+<button class="btn" onclick="startExperience()">Start</button>
+</div>
+</section>
+<section>
+<h1>The Glow You Carry</h1>
+<div class="carousel">
+<div class="slides" id="slides">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+</div>
+<button class="btn" onclick="nextSlide()">Next Memory</button>
+</section>
+<section>
+<h1>Quiz 🎮</h1>
+<div class="quiz">
+<div class="option" onclick="correct(this)">Who overthinks the most?</div>
+<div class="option" onclick="correct(this)">Who needs food before emotional discussions?</div>
+<div class="option" onclick="correct(this)">Who deserves unlimited happiness?</div>
+</div>
+<div id="quizResult"></div>
+</section>
+<section>
+<h1>Unlock Secret 🎁</h1>
+<input type="password" id="secretInput" placeholder="Enter Magic Word" style="padding:10px;border-radius:10px;border:none;">
+<button class="btn" onclick="checkSecret()">Unlock</button>
+<div class="secret" id="secretMessage">
+<h2>Dear Krati 💕</h2>
+<p>Happy Birthday. I know this one feels different, and maybe a little heavy. I 
+hope today you're kind to yourself. No pressure to be extra happy. Just take it one moment at a time.I hope this year gives you the kind of love and warmth you truly deserves and I want you to know you matter a lot. I'm really glad you're in my life.</p>
+<button class="btn" onclick="launchConfetti()">Celebrate 🎉</button>
+</div>
+</section>
+<script>
+/* Experience */
+function startExperience(){
+document.querySelector("section").scrollIntoView({behavior:"smooth"});
+}
+/* Carousel */
+let index=0;
+function nextSlide(){
+index=(index+1)%2;
+document.getElementById("slides").style.transform=`translateX(-${index*100}%)`;
+}
+/* Quiz */
+function correct(el){
+document.getElementById("quizResult").innerHTML="Correct Answer: Obviously You 😌💖";
+}
+/* Secret */
+function checkSecret(){
+let value=document.getElementById("secretInput").value.toLowerCase();
+if(value==="krati"){
+document.getElementById("secretMessage").style.display="block";
+}else{
+alert("Hint: What's the best thing I have got? 😌");
+}
+}
+/* Confetti */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+function launchConfetti(){
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:-20,
+r:Math.random()*6+4,
+d:Math.random()*5+2
+});
+}
+animate();
+}
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=`hsl(${Math.random()*360},100%,70%)`;
+ctx.fill();
+p.y+=p.d;
+});
+requestAnimationFrame(animate);
+}
+</script>
+</body>
+</html>
